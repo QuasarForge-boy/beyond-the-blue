@@ -1,0 +1,15 @@
+# Dependencies & build caches
+studio/node_modules/
+studio/QA.html
+studio/review/
+**/__pycache__/
+*.pyc
+
+# Full-bitrate 136MB master video is hosted on GitHub Releases (v1.0.0)
+Beyond_the_Blue_Movie_1080p60.mp4
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

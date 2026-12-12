@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#137ac2"><title>Beyond the Blue ｜ 向着更远的地方</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;overflow:hidden;height:100%;background:#74c1ec;color:#fff;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+:root{--pad:clamp(22px,3.2vw,72px);--edge:clamp(22px,4.4vh,58px)}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#loader{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font:italic 38px Georgia,serif;background:linear-gradient(175deg,#147ad4,#72cefa 64%,#2caad2)}
+#loader small{font:13px sans-serif;letter-spacing:.4em;padding-top:15px}
+[hidden]{display:none!important}
+#shade,.hud{position:fixed;inset:0;pointer-events:none}#shade{background:radial-gradient(ellipse 41% 26% at 0% 0%,#144b895c,transparent),radial-gradient(ellipse at center,transparent 61%,rgba(11,53,98,.085)),linear-gradient(180deg,rgba(11,73,131,.12),transparent 22%,transparent 77%,rgba(10,48,70,.19))}
+.hud{transition:opacity .4s ease}header{position:absolute;left:var(--pad);top:var(--edge);filter:drop-shadow(0 2px 5px #164b8099);color:#fff}
+h1{font:normal clamp(33px,3.28vw,62px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.048em;margin:0;position:relative}
+h1 i{font-weight:400;font-size:.89em;letter-spacing:-.04em}
+.subtitle{text-shadow:0 1px 4px #13345866;display:flex;align-items:center;gap:13px;margin-top:12px;font-size:clamp(11px,.88vw,16px);font-weight:500;letter-spacing:.48em;padding-left:3px}
+.subtitle:before{content:"";height:1px;width:32px;background:currentColor;opacity:.88}
+.flight{position:absolute;width:1.6em;height:1em;top:-.29em;right:-1.53em;overflow:visible}
+.tools,.bar,.round,button,.mode{display:flex;align-items:center;justify-content:center}button,.bar,#stick{pointer-events:auto}
+button{font:inherit;color:inherit;border:none;appearance:none;cursor:pointer;background:none;padding:0;transition:background .22s,color .22s,transform .18s}
+button:focus-visible{outline:2px solid white;outline-offset:4px}button:active{transform:scale(.95)}
+svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.glass{background:rgba(16,55,79,.49);box-shadow:0 4px 20px #0a33611a,inset 0 0 0 1px #ffffff54;backdrop-filter:blur(18px) saturate(1.22);-webkit-backdrop-filter:blur(18px) saturate(1.22);border-radius:50px}
+.tools{position:absolute;right:var(--pad);top:var(--edge);gap:12px}
+.round{width:45px;height:45px}.tools .round{background:rgba(17,78,131,.43);box-shadow:0 2px 11px #1551880e,inset 0 0 0 1px #ffffff6b}
+.bottom{position:absolute;bottom:var(--edge);height:60px;display:flex;align-items:center;justify-content:center;left:50%;transform:translateX(-50%)}
+nav{padding:6px;gap:2px;white-space:nowrap}
+.mode{height:46px;padding:0 clamp(17px,1.6vw,32px);gap:9px;font-size:14px;letter-spacing:.08em;font-weight:500;border-radius:30px}
+.mode svg{width:20px;height:20px}
+.mode[aria-pressed=true]{background:#fcfdf8;color:#124d6e;box-shadow:0 2px 4px #15486013}
+.playbar{left:var(--pad);transform:none}.playbar .bar{height:46px;padding-right:4px}
+#play{width:46px;height:46px;border-radius:100%}#play svg{width:18px;height:18px}
+#speed{font-size:14px;font-weight:500;letter-spacing:.04em;width:59px;height:36px;border-radius:24px;font-variant-numeric:tabular-nums}
+.divider{width:1px;height:15px;background:#ffffff61}
+.hide{right:var(--pad);left:auto;transform:none}
+#toast{position:absolute;bottom:calc(var(--edge) + 84px);left:50%;transform:translate(-50%,6px);transition:opacity .3s,transform .3s;opacity:0;max-width:94vw;padding:10px 21px;font-size:13px;letter-spacing:.07em;text-align:center;width:max-content}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+body.clean .hud{opacity:0}body.clean .hud *{pointer-events:none!important}body.clean canvas{cursor:none}
+#stick{touch-action:none;display:none;position:absolute;bottom:calc(var(--edge) + 100px);left:var(--pad);width:104px;height:104px;background:#10416435}
+#stick span{position:absolute;width:44px;height:44px;border-radius:50%;background:#fff9;top:30px;left:30px}
+@media (hover:hover){button:hover,.tools .round:hover{background:#ffffff2e}.round.glass:hover{background:#18577999}}
+@media (pointer:coarse){body.free #stick{display:block}}
+@media(max-width:930px){
+:root{--pad:20px;--edge:24px}.mode{padding:0 14px;gap:6px;font-size:13px}.tools{gap:8px}.round{width:41px;height:41px}
+}
+@media(max-width:755px){
+:root{--pad:18px;--edge:max(env(safe-area-inset-bottom),20px)}
+header{top:max(env(safe-area-inset-top),24px)}h1{font-size:29px}.subtitle{font-size:10px;letter-spacing:.33em;margin-top:9px;gap:9px}.subtitle:before{width:21px}
+.flight{width:1.3em;right:-1.25em}
+.tools{top:max(env(safe-area-inset-top),22px);gap:6px}
+.round{width:36px;height:36px}svg{width:18px;height:18px}
+nav{padding:5px;gap:0;width:min(94vw,445px)}.mode{flex:1;height:55px;padding:0;flex-direction:column;gap:4px;font-size:11px}
+.mode svg{width:19px;height:19px}
+.playbar,.hide{bottom:calc(var(--edge) + 78px);height:38px}.playbar .bar{height:36px}#play{width:36px;height:36px}#play svg{width:15px;height:15px}#speed{width:49px;height:32px;font-size:12px}
+#toast{bottom:calc(var(--edge) + 131px);max-width:82vw;font-size:12px}#stick{bottom:calc(var(--edge) + 135px)}
+}
+@media(max-width:375px){h1{font-size:24px}.flight{display:none}.tools{gap:4px}}
+@media(max-height:510px){:root{--edge:12px;--pad:16px}header{top:14px}h1{font-size:26px}.subtitle{margin-top:5px}nav{padding:4px}.mode{height:38px;flex-direction:row;font-size:12px}.tools{top:12px}.bottom{height:45px}.playbar,.hide{bottom:var(--edge)}nav{max-width:64vw}.mode svg{width:16px}.glass.round,#play,.playbar .bar{height:36px}.glass.round,#play{width:36px}}
+</style></head>
+<body>
+<canvas id="view" aria-label="向着更远的地方，交互式海上列车"></canvas><div id="shade"></div>
+<div class="hud">
+<header><h1>Beyond <i>the</i> Blue<svg class="flight" viewBox="0 0 78 48" stroke="none" style="stroke:none;fill:currentColor"><path d="M3 30Q13 27 20 31Q25 21 38 19Q26 24 21 36Q14 30 3 30M40 12Q46 10 52 14Q58 8 67 9Q57 11 52 17Q47 13 40 12"/></svg></h1><div class="subtitle">向着更远的地方</div></header>
+<div class="tools">
+<button id="sound" class="round glass" title="打开环境声 (M)" aria-label="打开环境声" aria-pressed="false"></button>
+<button id="photo" class="round glass" title="保存风景照 (P)" aria-label="保存风景照"><svg viewBox="0 0 24 24"><path d="M5 6.8h2l1.8-2.6h6.4L17 6.8h2A2.5 2.5 0 0 1 21.5 9v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V9A2.5 2.5 0 0 1 5 6.8Z"/><circle cx="12" cy="13" r="4"/><path d="M18.2 10h.2"/></svg></button>
+<button id="full" class="round glass" title="全屏 (F)" aria-label="全屏"></button>
+</div>
+<div class="bottom playbar"><div class="glass bar"><button id="play" title="暂停 (空格)" aria-label="暂停"></button><span class="divider"></span><button id="speed" title="切换速度" aria-label="切换速度">1.0×</button></div></div>
+<div class="bottom"><nav class="bar glass" aria-label="切换视角">
+<button class="mode" aria-pressed="true" title="跟随列车 (1)"><svg viewBox="0 0 24 24"><rect x="5" y="2.6" width="14" height="15.8" rx="4"/><path d="M5 11h14M5.5 6h13M12 6v5M8 18.5l-2.4 3M16 18.5l2.4 3M8.5 14.9h.6M15 14.9h.6"/></svg>跟随列车</button>
+<button class="mode" aria-pressed="false" title="车厢视角 (2)"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="4"/><path d="M4.5 7h15M4 16l4.3-3.7 4 3 3.3-2.1 4.4 3.6M4.5 18h15"/></svg>车厢视角</button>
+<button class="mode" aria-pressed="false" title="电影模式 (3)"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>电影模式</button>
+<button class="mode" aria-pressed="false" title="自由探索 (4)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.4 7.6-2.7 6.1-6.1 2.7 2.7-6.1Z"/></svg>自由探索</button>
+</nav></div>
+<div class="bottom hide"><button id="hide" title="隐藏界面 (H)" aria-label="隐藏界面" class="round glass"><svg viewBox="0 0 24 24"><path d="M1.5 12Q12-3 22.5 12 12 27 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>
+<div id="stick" class="glass"><span></span></div><div id="toast" class="glass" role="status"></div>
+</div><div id="loader">Beyond the Blue<small>向着更远的地方</small></div>
+<script>window.addEventListener('error',function(){const el=document.getElementById('loader');if(el&&!el.hidden)el.innerHTML='<small>暂时无法绘制海面，请开启浏览器硬件加速并使用支持 WebGL 2 的浏览器。</small>'})</script>
+<script>/*SOURCE*/</script></body></html>
