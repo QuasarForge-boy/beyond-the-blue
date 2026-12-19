@@ -1,12 +1,12 @@
-# Beyond the Blue ｜ 向着更远的地方
+# Beyond the Blue
 
 <p align="center">
-  <img src="./Beyond_the_Blue_Cover.png" alt="Beyond the Blue — 向着更远的地方" width="100%" />
+  <img src="./Beyond_the_Blue_Cover.png" alt="Beyond the Blue" width="100%" />
 </p>
 
 <p align="center">
-  <b>单文件离线 WebGL 2 夏日海上列车交互场景 &amp; 1080p 60fps 电影级预告短片</b><br/>
-  A single-file offline WebGL 2 seaside railway experience &amp; 60fps cinematic short film
+  <b>向着更远的地方 · 单文件 WebGL 2 海上列车交互场景</b><br/>
+  A single-file WebGL 2 ocean train scene &amp; cinematic short
 </p>
 
 <p align="center">
